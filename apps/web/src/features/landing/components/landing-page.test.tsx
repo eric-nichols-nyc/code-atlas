@@ -30,9 +30,10 @@ it.each([
     expect(
       within(hero).getByRole("link", { name: "Start practicing" }),
     ).toHaveAttribute("href", href);
-    expect(
-      within(hero).getByRole("link", { name: /^About$/ }),
-    ).toHaveAttribute("href", "/about");
+    expect(within(hero).getByRole("link", { name: /^About$/ })).toHaveAttribute(
+      "href",
+      "/about",
+    );
     expect(within(hero).getAllByRole("link")).toHaveLength(2);
     expect(screen.queryByText("JavaScript is your starting point")).toBeNull();
     expect(
