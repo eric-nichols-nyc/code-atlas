@@ -9,6 +9,7 @@ const proxy = isAuthConfigured()
       loginUrl: "/sign-in",
       publicRoutes: [
         "/",
+        "/about",
         "/sign-in",
         "/sign-up",
         "/forgot-password",

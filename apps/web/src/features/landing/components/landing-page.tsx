@@ -86,22 +86,31 @@ export function LandingPage({
           A focused place to think through JavaScript, solve real problems, and
           turn understanding into something you can actually write.
         </p>
-        <Button
-          asChild
-          size="lg"
-          variant="secondary"
-          className={cn(
-            styles.startAction,
-            styles.intro,
-            styles.introAction,
-            "h-12 w-full border border-input sm:w-52",
-          )}
-        >
-          <Link href={startHref} prefetch={false}>
-            Start practicing
-            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-          </Link>
-        </Button>
+        <div className="flex w-full flex-col items-center gap-1 sm:w-auto sm:flex-row sm:gap-4">
+          <Button
+            asChild
+            size="lg"
+            variant="secondary"
+            className={cn(
+              styles.startAction,
+              styles.intro,
+              styles.introAction,
+              "h-12 w-full border border-input sm:w-52",
+            )}
+          >
+            <Link href={startHref} prefetch={false}>
+              Start practicing
+              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant="link"
+            className={cn(styles.intro, styles.introAction, "h-11")}
+          >
+            <Link href="/about">About</Link>
+          </Button>
+        </div>
       </section>
 
       <section

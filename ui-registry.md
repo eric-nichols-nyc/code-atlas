@@ -139,7 +139,7 @@ Last updated: 2026-11-10.
 | Page spacing   | `px-5 pt-16 pb-8`, `gap-20` between sections                                                                                                |
 | Panels         | Shared Card composition, `rounded-xl border shadow-sm`; `gap-4` between cards                                                               |
 | Branding       | Centered 32px BrandIcon and 16px semibold Code Atlas text above the headline; no hero tag                                                   |
-| Primary action | One Start practicing link, 48px tall and 208px wide on desktop; white surface with black label in both themes                               |
+| Primary action | Start practicing link, 48px tall and 208px wide on desktop; white surface with black label in both themes                                   |
 | Subject status | Amber Badge for available; disabled outline Button for coming soon                                                                          |
 | Focus / hover  | Shared Button variants                                                                                                                      |
 
@@ -147,10 +147,10 @@ Use semantic section headings. The public home page has no GlobalNav. Resolve th
 hero's Start practicing destination from verified Neon Auth identity on the server:
 signed-in learners go directly to `/dashboard`; other visitors go to `/sign-in`.
 Missing Neon Auth configuration uses the sign-in route without attempting session
-access. Keep the hero to branding, headline, description and one action; omit the
-Try an example button and the three benefit labels. Other page sections keep their
-existing Counter/practice links. List published problems from catalog metadata
-and label unfinished subjects "Coming soon".
+access. The hero pairs its primary action with a secondary About text link. Omit
+the Try an example button and the three benefit labels. Other page sections keep
+their existing Counter/practice links. List published problems from catalog
+metadata and label unfinished subjects "Coming soon".
 
 The preview uses shared Cards, Buttons, Badges and Tabs: foreground captions, `text-sm leading-6` prose, `font-mono text-[13px] leading-7` source with existing code tokens, and `text-5xl font-mono` foreground return values. Description, source and controls stack on narrow screens. Keep card descriptions in their first grid column when an action is hidden. Wrap source lines and retain focus rings. The fixed Counter example supports call, starting-value selection and reset; it never pretends to submit, save or judge learner code. FAQ uses the shared single-open Accordion.
 
