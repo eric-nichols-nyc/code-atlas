@@ -9,7 +9,6 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import {
   bracketMatching,
-  HighlightStyle,
   indentOnInput,
   syntaxHighlighting,
 } from "@codemirror/language";
@@ -22,20 +21,14 @@ import {
   keymap,
   lineNumbers,
 } from "@codemirror/view";
-import { tags } from "@lezer/highlight";
 import { useTheme } from "@workspace/ui/components/theme-provider";
 import { useEffect, useRef } from "react";
+import { javascriptSyntax, typescriptSyntax } from "@/lib/javascript-syntax";
 import {
   type ProblemEditorState,
   useProblemEditor,
 } from "../state/problem-context";
 
-const syntax = HighlightStyle.define([
-  { tag: tags.keyword, color: "var(--code-keyword)" },
-  { tag: tags.string, color: "var(--code-string)" },
-  { tag: tags.comment, color: "var(--code-comment)" },
-  { tag: tags.number, color: "var(--code-number)" },
-]);
 function appearance(dark: boolean) {
   return EditorView.theme(
     {
@@ -110,7 +103,7 @@ export function CodeEditor({
           bracketMatching(),
           closeBrackets(),
           autocompletion(),
-          syntaxHighlighting(syntax),
+          syntaxHighlighting(typescript ? typescriptSyntax : javascriptSyntax),
           keymap.of([
             {
               key: "Mod-Enter",
