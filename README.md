@@ -62,8 +62,11 @@ solved status. You can pick up where you left off on another device.
   and a stopwatch or countdown for the current visit. Appearance options are Light, Dark,
   Brown, and System.
 - **JavaScript Playground** runs a standalone script and shows console output, errors,
-  and time limits. The draft, output, and tutor chat last for the current visit. See the
-  [Playground guide](docs/features/javascript-playground.md).
+  and time limits. Save named drafts to your account. Output and tutor chat last for the
+  current visit. See the [Playground guide](docs/features/javascript-playground.md).
+- **React Playground** is available in development with one `App.tsx`, an interactive
+  preview, a console, and the same private file saves. See the
+  [React Playground guide](docs/features/react-playground.md).
 - **AI Tutor** uses your current unsaved code and workspace context in Practice and
   JavaScript Playground. Press Enter to send or Shift+Enter for a new line. The
   conversation lasts for the current visit.
