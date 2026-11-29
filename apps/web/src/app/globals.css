@@ -79,6 +79,13 @@ html[data-learning-workspace="split"] {
   --code-string: #075f35;
   --code-comment: #636b75;
   --code-number: #7a3e00;
+  --code-tsx-keyword: light-dark(#7435a6, #d6a9f2);
+  --code-tsx-identifier: light-dark(#235b9a, #9ec5ff);
+  --code-tsx-function: light-dark(#805612, #f2d37c);
+  --code-tsx-type: light-dark(#086a5d, #7ed6bd);
+  --code-tsx-tag: light-dark(#a33f4a, #f5a1a9);
+  --code-tsx-attribute: light-dark(#8a4c22, #f2bb8f);
+  --code-tsx-string: light-dark(#356529, #afd6a1);
 }
 .dark,
 .brown {

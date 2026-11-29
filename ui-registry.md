@@ -235,6 +235,10 @@ The coding workspace puts Problem and Solution tabs on the left, editable JavaSc
 
 Shared learning panels use `learning-panel` (`bg-card`, `border`, `rounded-md`, no shadow),42px headers and16–20px inner padding. Problem headings use24/32px; prose14/23px. CodeMirror uses Menlo13/24px, semantic light/dark syntax roles and local assets. Default Tab exits the editor; Mod-Enter runs. Lazy editor loading reserves its space. Show Saved to account only after a successful database write/read; ordinary typing is Unsaved edits and latest verdicts remain session results.
 
+The React TypeScript editor in Playground and Practice distinguishes keywords,
+identifiers, function names, types, JSX tags, props, and strings. These accents
+follow the active theme. Punctuation and JSX text use the editor foreground.
+
 The Problem tab shows the continuous problem description and is selected by default. Solution is the second tab, with authored code and an explanation. Hints use shared Accordion rows in Problem. Testcase/Test Result retain shared line Tabs. Cases use shared Buttons and labeled numeric Input. Verdicts are server results with text labels, bounded diagnostics and explicit stale-code warnings. Hidden cases never expose private values/logs. Tutor uses the question-triggered chat described below. Notes uses the private note editor described below. Counter (Closures), Filter Elements from Array (Arrays), Debounce and Sleep (Async) are published practice problems. Learn has a module catalog and read-only Two Pointers preview; guided lessons remain future work.
 
 Practice color accents updated 2026-11-20, using the
