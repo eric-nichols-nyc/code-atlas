@@ -10,13 +10,16 @@ if (!process.env.NEON_TEST_USER_EMAIL || !process.env.NEON_TEST_USER_PASSWORD)
     "React pilot checks require a dedicated development learner.",
   );
 
+const port = process.env.PLAYWRIGHT_PORT ?? "3000";
+const baseURL = `http://localhost:${port}`;
+
 export default defineConfig({
   fullyParallel: false,
   workers: 1,
   timeout: 120000,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL,
     trace: "off",
     screenshot: "off",
     video: "off",
@@ -30,7 +33,7 @@ export default defineConfig({
     {
       name: "react-pilot",
       testDir: "./tests/e2e-react",
-      testMatch: /react\.spec\.ts/,
+      testMatch: /react(-playground)?\.spec\.ts/,
       dependencies: ["auth-setup"],
       use: {
         ...devices["Desktop Chrome"],
@@ -39,8 +42,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
-    url: "http://localhost:3000",
+    command: `pnpm --filter @workspace/web exec next dev --port ${port}`,
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },

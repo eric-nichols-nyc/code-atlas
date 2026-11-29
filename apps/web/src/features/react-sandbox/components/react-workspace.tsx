@@ -1,12 +1,6 @@
 "use client";
 import type { Compartment, EditorState } from "@codemirror/state";
-import {
-  SandpackConsole,
-  SandpackProvider,
-  type SandpackTheme,
-  useSandpack,
-  useSandpackClient,
-} from "@codesandbox/sandpack-react";
+import { SandpackConsole, useSandpack } from "@codesandbox/sandpack-react";
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { RotateCcwIcon, SendIcon } from "@workspace/ui/components/icons";
@@ -17,53 +11,15 @@ import {
   TabsTrigger,
 } from "@workspace/ui/components/tabs";
 import { ThemeSwitcher } from "@workspace/ui/components/theme-switcher";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { staleClosureCounter as exercise } from "@/content/react/practice/stale-closure-counter/exercise";
 import { LearningWorkspace } from "@/features/learning/components/learning-workspace";
 import { CodeEditor } from "@/features/problems/components/javascript-editor";
 import { ProblemTutor } from "@/features/problems/components/problem-tutor";
 import { parseTutorRequest } from "@/features/problems/lib/problem-tutor-contract";
 import { TutorSession } from "@/features/problems/state/problem-tutor";
+import { ReactPreviewFrame, ReactPreviewProvider } from "./react-preview";
 import styles from "./react-workspace.module.css";
-
-const theme: SandpackTheme = {
-  colors: {
-    surface1: "var(--card)",
-    surface2: "var(--muted)",
-    surface3: "var(--accent)",
-    clickable: "var(--muted-foreground)",
-    base: "var(--foreground)",
-    disabled: "var(--muted-foreground)",
-    hover: "var(--foreground)",
-    accent: "var(--primary)",
-    error: "var(--destructive)",
-    errorSurface: "var(--muted)",
-  },
-  syntax: {
-    plain: "var(--foreground)",
-    comment: "var(--code-comment)",
-    keyword: "var(--code-keyword)",
-    definition: "var(--foreground)",
-    punctuation: "var(--foreground)",
-    property: "var(--foreground)",
-    tag: "var(--code-keyword)",
-    static: "var(--code-string)",
-    string: "var(--code-string)",
-  },
-  font: {
-    body: "system-ui, sans-serif",
-    mono: "Menlo, monospace",
-    size: "13px",
-    lineHeight: "24px",
-  },
-};
-
-// Stable inputs prevent Sandpack from resetting the draft on a theme change.
-const files = {
-  "/App.tsx": exercise.starter,
-  "/styles.css": { code: exercise.css, hidden: true },
-};
-const setup = { dependencies: { react: "19.3.1", "react-dom": "19.3.1" } };
 
 export function ReactWorkspace() {
   const [source, setSource] = useState(exercise.starter);
@@ -260,20 +216,10 @@ function OutputTabs({
 }
 
 function SubmittedOutput({ code }: { code: string }) {
-  const submittedFiles = useMemo(
-    () => ({ ...files, "/App.tsx": code }),
-    [code],
-  );
   return (
-    <SandpackProvider
-      template="react-ts"
-      theme={theme}
-      customSetup={setup}
-      files={submittedFiles}
-      options={{ initMode: "immediate", autorun: false, bundlerTimeOut: 30000 }}
-    >
+    <ReactPreviewProvider code={code} css={exercise.css}>
       <OutputPanels />
-    </SandpackProvider>
+    </ReactPreviewProvider>
   );
 }
 
@@ -303,7 +249,7 @@ function OutputPanels() {
         preview={
           <>
             {error}
-            <Preview />
+            <ReactPreviewFrame className={styles.preview} />
           </>
         }
         console={
@@ -332,29 +278,5 @@ function OutputPanels() {
               : "Preparing React preview…"}
       </p>
     </>
-  );
-}
-
-function Preview() {
-  const runtime = useSandpackClient();
-  const current = useRef(runtime);
-  current.current = runtime;
-  useEffect(() => {
-    // Start only this submitted snapshot, after development effect replay settles.
-    const timer = setTimeout(
-      () => void current.current.sandpack.runSandpack(),
-      0,
-    );
-    return () => clearTimeout(timer);
-  }, []);
-  return (
-    <iframe
-      ref={runtime.iframe}
-      title="React live preview"
-      sandbox="allow-scripts allow-same-origin"
-      allow="camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'"
-      referrerPolicy="no-referrer"
-      className={styles.preview}
-    />
   );
 }

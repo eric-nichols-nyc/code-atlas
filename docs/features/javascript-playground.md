@@ -2,7 +2,7 @@
 
 ## Outcome and scope
 
-Open **Playground** from JavaScript Practice or Learn and run the starter script to see the original and doubled arrays. The workspace contains one editable file and a console. A draft and its output last for the current visit. Saved snippets, packages, and browser previews are deferred.
+Open **Playground** from JavaScript Practice or Learn and run the starter script to see the original and doubled arrays. The workspace contains one editable file and a console. Console output lasts for the current visit. Use **Save** to keep named source drafts in your account and **Saved files** to reopen them. See [Playground saved files](playground-saved-files.md).
 
 ## Acceptance
 

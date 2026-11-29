@@ -110,11 +110,14 @@ function subjectItems(
       icon: PracticeIcon,
       appearance: "text",
     });
-  if (subject === "javascript")
+  if (
+    subject === "javascript" ||
+    (subject === "react" && isReactPilotAvailable())
+  )
     sections.push({
       id: "playground",
       label: "Playground",
-      href: "/javascript/playground",
+      href: `/${subject}/playground`,
       icon: PlaygroundIcon,
       appearance: "text",
     });
@@ -135,8 +138,7 @@ function NavLink(props: GlobalNavLinkProps) {
       aria-label={props["aria-label"] ?? label}
       className={cn(
         props.className,
-        props.href === "/javascript/playground" &&
-          "aria-[current=page]:bg-accent",
+        props.href?.endsWith("/playground") && "aria-[current=page]:bg-accent",
       )}
     />
   );
@@ -206,7 +208,7 @@ export function SiteNav({ authConfigured }: { authConfigured: boolean }) {
       activeItemId={activeItem?.id}
       containerClassName={cn(
         "max-w-none",
-        subject === "javascript" &&
+        navigationItems.length === 3 &&
           "max-sm:[&_[data-slot=global-nav-links]_a]:gap-1 max-sm:[&_[data-slot=global-nav-links]_a]:px-1.5 max-[380px]:[&_[data-slot=global-nav-links]_a]:text-xs max-[380px]:[&_[data-slot=global-nav-links]_a_svg]:size-3",
       )}
       linkComponent={NavLink}

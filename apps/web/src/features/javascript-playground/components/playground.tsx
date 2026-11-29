@@ -1,6 +1,5 @@
 "use client";
 
-import type { Compartment, EditorState } from "@codemirror/state";
 import { Button } from "@workspace/ui/components/button";
 import {
   Clock3Icon,
@@ -12,7 +11,8 @@ import {
 import { cn } from "@workspace/ui/lib/utils";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import type { CodeEditorSession } from "@/features/problems/components/javascript-editor";
+import { PlaygroundHeader } from "@/features/playground-files/components/playground-header";
+import { usePlaygroundEditor } from "@/features/playground-files/use-playground-editor";
 import { isPlaygroundResult, type PlaygroundRunSnapshot } from "../run-result";
 import { PlaygroundTutor, useDockedPlaygroundTutor } from "./playground-tutor";
 
@@ -46,7 +46,15 @@ const resultLabels = {
 };
 
 export function Playground() {
-  const [source, setSource] = useState(starter);
+  const {
+    source,
+    setSource,
+    session,
+    editorKey,
+    editorCallbacks,
+    readSource: readCurrentSource,
+    replaceSource,
+  } = usePlaygroundEditor(starter);
   const [latest, setLatest] = useState<PlaygroundRunSnapshot | null>(null);
   const [requestError, setRequestError] = useState("");
   const [pending, setPending] = useState(false);
@@ -54,10 +62,6 @@ export function Playground() {
   const tutorTrigger = useRef<HTMLButtonElement>(null);
   const tutorDocked = useDockedPlaygroundTutor();
   const activeRun = useRef<AbortController | null>(null);
-  const editorState = useRef<EditorState | null>(null);
-  const editorTheme = useRef<Compartment | null>(null);
-  const editorCallbacks =
-    useRef<CodeEditorSession["editorCallbacks"]["current"]>(null);
   useEffect(
     () => () => {
       activeRun.current?.abort();
@@ -66,7 +70,14 @@ export function Playground() {
     [],
   );
 
-  const readCurrentSource = () => editorState.current?.doc.toString() ?? source;
+  function openSource(next: string) {
+    activeRun.current?.abort();
+    activeRun.current = null;
+    setPending(false);
+    setLatest(null);
+    setRequestError("");
+    replaceSource(next);
+  }
 
   async function run() {
     if (activeRun.current) return;
@@ -127,15 +138,13 @@ export function Playground() {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-6 md:px-6 md:py-9">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="font-semibold text-3xl tracking-tight md:text-[40px]">
-            Playground
-          </h1>
-          <p className="mt-1.5 text-muted-foreground text-sm">
-            Your draft lasts until you leave or reload.
-          </p>
-        </div>
+      <PlaygroundHeader
+        runtime="javascript"
+        starter={starter}
+        source={source}
+        readSource={readCurrentSource}
+        openSource={openSource}
+      >
         <Button
           ref={tutorTrigger}
           type="button"
@@ -151,7 +160,7 @@ export function Playground() {
           <SparklesIcon aria-hidden="true" />
           AI tutor
         </Button>
-      </header>
+      </PlaygroundHeader>
       <div
         className={cn(
           "mt-5 grid gap-3 md:mt-6 md:min-h-[30rem] md:grow md:basis-0 md:grid-rows-[minmax(0,1fr)]",
@@ -190,8 +199,9 @@ export function Playground() {
           </div>
           <div className="h-[clamp(20rem,48svh,32rem)] min-h-0 min-w-0 overflow-hidden md:h-auto md:flex-1">
             <CodeEditor
+              key={editorKey}
               label="JavaScript source"
-              session={{ source, editorState, editorTheme, editorCallbacks }}
+              session={session}
             />
           </div>
         </section>

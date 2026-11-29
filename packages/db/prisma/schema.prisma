@@ -11,12 +11,33 @@ datasource db {
 }
 
 model User {
-  id          String             @id @default(cuid())
-  neonUserId String             @unique @db.VarChar(160)
-  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime           @updatedAt @db.Timestamptz(3)
-  progress    PracticeProgress[]
-  notes       ProblemNote[]
+  id              String             @id @default(cuid())
+  neonUserId      String             @unique @db.VarChar(160)
+  createdAt       DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime           @updatedAt @db.Timestamptz(3)
+  progress        PracticeProgress[]
+  notes           ProblemNote[]
+  playgroundFiles PlaygroundFile[]
+}
+
+enum PlaygroundRuntime {
+  javascript
+  react
+}
+
+model PlaygroundFile {
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String            @db.Uuid
+  runtime   PlaygroundRuntime
+  title     String            @db.VarChar(80)
+  source    String
+  revision  Int               @default(1)
+  createdAt DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@id([userId, id])
+  @@index([userId, runtime, createdAt, id])
 }
 
 model ProblemNote {

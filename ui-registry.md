@@ -315,6 +315,27 @@ narrower widths use the shared right Sheet and restore focus to the trigger
 on close. Keep chat state above both layouts. The composer describes when
 current code and a matching Run error accompany a question.
 
+### React Playground
+
+`/react/playground` uses the Practice workspace's draggable dividers. Default
+to a two-thirds **App.tsx** editor and a one-third output column, with Preview
+above Console. Both dividers support arrow keys and remember their size in
+the browser. Stack the editor, preview, and console on narrow screens. Keep
+the editor and iframe mounted across layout changes to preserve draft, undo,
+component state, and logs. The React subject navigation fits its three section
+links on one row at 320 px.
+
+Put Run and its shortcut in the editor header and preview status in the Preview
+header. Show the earlier-output notice after edits. Explain TypeScript
+transpilation and the preview provider below output.
+
+### Playground saved files
+
+Both Playgrounds place **Saved files** and **Save** beside the page title.
+Use a centered dialog for naming or opening a file. Keep file status under the
+title, including saved and unsaved changes. Confirm before opening over a dirty
+draft and restore focus to the initiating control when the dialog closes.
+
 ## Practice catalog categories
 
 Files: `apps/web/src/features/catalog/components/javascript-practice.tsx`,
