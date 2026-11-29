@@ -146,9 +146,10 @@ function NavLink(props: GlobalNavLinkProps) {
 
 export function SiteNav({ authConfigured }: { authConfigured: boolean }) {
   const pathname = usePathname();
-  // Landing, authentication and focused workspaces omit the global navigation.
+  // Public content, authentication and focused workspaces have their own layout.
   if (
     pathname === "/" ||
+    pathname === "/about" ||
     /^\/sign-(?:in|up)(?:\/|$)/.test(pathname) ||
     /^\/(?:javascript|algorithms|react)\/practice\/[^/]+\/?$/.test(pathname)
   )
