@@ -9,17 +9,17 @@ import {
 } from "@codesandbox/sandpack-react";
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
+import { RotateCcwIcon, SendIcon } from "@workspace/ui/components/icons";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@workspace/ui/components/tabs";
-import { useTheme } from "@workspace/ui/components/theme-provider";
 import { ThemeSwitcher } from "@workspace/ui/components/theme-switcher";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { staleClosureCounter as exercise } from "@/content/react/practice/stale-closure-counter/exercise";
+import { LearningWorkspace } from "@/features/learning/components/learning-workspace";
 import { CodeEditor } from "@/features/problems/components/javascript-editor";
 import { ProblemTutor } from "@/features/problems/components/problem-tutor";
 import { parseTutorRequest } from "@/features/problems/lib/problem-tutor-contract";
@@ -66,15 +66,6 @@ const files = {
 const setup = { dependencies: { react: "19.3.1", "react-dom": "19.3.1" } };
 
 export function ReactWorkspace() {
-  const { resolvedTheme } = useTheme();
-  return (
-    <div className={styles.host} data-theme={resolvedTheme}>
-      <Workspace />
-    </div>
-  );
-}
-
-function Workspace() {
   const [source, setSource] = useState(exercise.starter);
   const [submission, setSubmission] = useState<{
     code: string;
@@ -106,145 +97,165 @@ function Workspace() {
         endpoint: `/api/react/exercises/${encodeURIComponent(exercise.id)}/tutor`,
       }}
     >
-      <main
-        data-layout="flow"
-        className="mx-auto flex w-full max-w-[1920px] min-w-0 flex-col gap-4 p-3 md:p-5"
-      >
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/react/practice">← Back to React Practice</Link>
-            </Button>
-            <Badge variant="secondary">React practice pilot</Badge>
-          </div>
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <p className="text-xs text-muted-foreground">
-              Draft and chat last for this visit.
-            </p>
-            <ThemeSwitcher />
-          </div>
-        </header>
-        <div className={styles.columns}>
-          <section
-            className="learning-panel self-start"
-            aria-label="React exercise"
-          >
-            <div className="flex flex-col gap-5 p-5">
-              <div className="flex gap-2">
-                <Badge variant="secondary">React</Badge>
-                <Badge variant="amber">Medium</Badge>
+      <LearningWorkspace
+        subjectTitle="React"
+        backHref="/react/practice"
+        lesson={<ExercisePanel />}
+        code={
+          <section className="learning-panel" aria-label="Code editor">
+            <header className="learning-panel-header justify-between">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="shrink-0 font-medium">Code</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  App.tsx · TypeScript
+                </span>
               </div>
-              <h1 className="text-2xl leading-8 font-semibold">
-                {exercise.title}
-              </h1>
-              <p className="text-sm leading-6 text-muted-foreground">
-                {exercise.statement}
-              </p>
-              <h2 className="font-semibold">Requirements</h2>
-              <ul className="flex list-disc flex-col gap-3 pl-5 text-sm leading-6 text-muted-foreground">
-                {exercise.requirements.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="text-xs leading-5 text-muted-foreground">
-                Edit App.tsx to try a fix, then select Submit to render it. Ask
-                the tutor about your current code.
-              </p>
-              <p className="text-xs leading-5 text-muted-foreground">
-                Submit compiles and renders your code. It does not judge or save
-                progress. TypeScript is transpiled without semantic type
-                checking. The hosted CodeSandbox preview receives the submitted
-                files.
-              </p>
-            </div>
-          </section>
-          <div className="flex min-w-0 flex-col gap-3">
-            <section
-              className="learning-panel"
-              aria-label="React TypeScript editor"
-            >
-              <header className="learning-panel-header flex-wrap justify-between gap-2">
-                <h2>
-                  Code{" "}
-                  <span className="ml-2 text-muted-foreground">
-                    App.tsx · TypeScript
-                  </span>
-                </h2>
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setSource(exercise.starter)}
-                  >
-                    Reset code
-                  </Button>
-                  <Button size="sm" onClick={submit}>
-                    Submit
-                  </Button>
-                </div>
-              </header>
-              <div className={styles.editor}>
-                <CodeEditor
-                  typescript
-                  session={{
-                    source,
-                    editorState,
-                    editorTheme,
-                    editorCallbacks,
-                  }}
-                />
+              <div className="flex shrink-0 items-center gap-1">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Reset code"
+                  title="Reset code"
+                  onClick={() => setSource(exercise.starter)}
+                >
+                  <RotateCcwIcon aria-hidden="true" />
+                </Button>
+                <ThemeSwitcher />
               </div>
-              <p className="border-t px-3 py-2 text-xs text-muted-foreground">
-                {source.length} characters · Tab moves focus out · Mod-Enter
-                submits
-              </p>
-            </section>
-            <section className="learning-panel" aria-label="React output">
-              {submission ? (
-                <SubmittedOutput
-                  key={submission.revision}
-                  code={submission.code}
-                />
-              ) : (
-                <>
-                  <header className="learning-panel-header">
-                    <h2>Preview</h2>
-                  </header>
-                  <div className="flex h-[300px] items-center justify-center p-6 text-center text-sm text-muted-foreground">
-                    Submit your code to render the React preview.
-                  </div>
-                </>
-              )}
-              <p
-                role="status"
-                className="border-t px-3 py-2 text-xs text-muted-foreground"
-              >
-                {!submission
-                  ? "Ready to submit."
-                  : source !== submission.code
-                    ? "Code changed since last submission. Select Submit to update the preview."
-                    : "Showing submitted code."}
-              </p>
-            </section>
-          </div>
-          <section
-            className={`learning-panel ${styles.tutor}`}
-            aria-label="Tutor panel"
-          >
-            <header className="learning-panel-header">
-              <h2>AI tutor</h2>
             </header>
-            <p className="border-b px-3 py-2 text-xs leading-5 text-muted-foreground">
-              Questions include your current draft. The tutor cannot see the
-              preview or console.
-            </p>
-            <div className="min-h-0 flex-1">
-              <ProblemTutor />
+            <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
+              <CodeEditor
+                typescript
+                session={{ source, editorState, editorTheme, editorCallbacks }}
+              />
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-3 py-2">
+              <p className="text-xs text-muted-foreground">
+                Draft lasts for this visit.
+              </p>
+              <Button type="button" variant="info" size="sm" onClick={submit}>
+                <SendIcon aria-hidden="true" data-icon="inline-start" />
+                Submit
+              </Button>
             </div>
           </section>
-        </div>
-      </main>
+        }
+        output={
+          <section
+            className={`learning-panel ${styles.output}`}
+            aria-label="React output"
+          >
+            {submission ? (
+              <SubmittedOutput
+                key={submission.revision}
+                code={submission.code}
+              />
+            ) : (
+              <OutputTabs
+                preview={
+                  <OutputPrompt>
+                    Submit your code to render the React preview.
+                  </OutputPrompt>
+                }
+                console={
+                  <OutputPrompt>
+                    Submit your code to see console output.
+                  </OutputPrompt>
+                }
+              />
+            )}
+            <p
+              role="status"
+              className="shrink-0 border-t px-3 py-2 text-xs text-muted-foreground"
+            >
+              {!submission
+                ? "Ready to submit."
+                : source !== submission.code
+                  ? "Code changed since last submission. Select Submit to update the preview."
+                  : "Showing submitted code."}
+            </p>
+          </section>
+        }
+        tutor={
+          <ProblemTutor contextDescription="The tutor receives your current code and the exercise instructions." />
+        }
+      />
     </TutorSession>
+  );
+}
+
+function ExercisePanel() {
+  return (
+    <section className="learning-panel" aria-label="React exercise">
+      <header className="learning-panel-header font-medium">Problem</header>
+      <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-5">
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="secondary">{exercise.topic}</Badge>
+          <Badge variant="amber">{exercise.difficulty}</Badge>
+        </div>
+        <h1 className="text-2xl leading-8 font-semibold">{exercise.title}</h1>
+        <p className="text-sm leading-6 text-muted-foreground">
+          {exercise.statement}
+        </p>
+        <h2 className="font-semibold">Requirements</h2>
+        <ul className="flex list-disc flex-col gap-3 pl-5 text-sm leading-6 text-muted-foreground">
+          {exercise.requirements.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="text-xs leading-5 text-muted-foreground">
+          Submit sends the exercise files to CodeSandbox for a preview.
+          TypeScript is transpiled without semantic type checking.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function OutputPrompt({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid h-full min-h-32 place-items-center p-6 text-center text-sm text-muted-foreground">
+      {children}
+    </div>
+  );
+}
+
+function OutputTabs({
+  preview,
+  console,
+}: {
+  preview: ReactNode;
+  console: ReactNode;
+}) {
+  return (
+    <Tabs defaultValue="preview" className="min-h-0 min-w-0 flex-1 gap-0">
+      <div className="learning-panel-header overflow-x-auto">
+        <TabsList
+          variant="line"
+          tone="accent"
+          aria-label="Execution output"
+          className="shrink-0"
+        >
+          <TabsTrigger value="preview">Preview</TabsTrigger>
+          <TabsTrigger value="console">Console / errors</TabsTrigger>
+        </TabsList>
+      </div>
+      <TabsContent
+        value="preview"
+        forceMount
+        className="min-h-0 overflow-auto data-[state=inactive]:hidden"
+      >
+        {preview}
+      </TabsContent>
+      <TabsContent
+        value="console"
+        forceMount
+        className="min-h-0 overflow-auto data-[state=inactive]:hidden"
+      >
+        {console}
+      </TabsContent>
+    </Tabs>
   );
 }
 
@@ -288,39 +299,29 @@ function OutputPanels() {
   );
   return (
     <>
-      <Tabs defaultValue="preview" className="gap-0">
-        <div className="learning-panel-header">
-          <TabsList variant="line">
-            <TabsTrigger value="preview">Preview</TabsTrigger>
-            <TabsTrigger value="console">Console / errors</TabsTrigger>
-          </TabsList>
-        </div>
-        <TabsContent
-          value="preview"
-          forceMount
-          className="data-[state=inactive]:hidden"
-        >
-          {error}
-          <Preview />
-        </TabsContent>
-        <TabsContent
-          value="console"
-          forceMount
-          className="data-[state=inactive]:hidden"
-        >
-          {error}
-          <SandpackConsole
-            showSyntaxError
-            showRestartButton={false}
-            showHeader
-            maxMessageCount={100}
-            style={{ height: 300 }}
-          />
-        </TabsContent>
-      </Tabs>
+      <OutputTabs
+        preview={
+          <>
+            {error}
+            <Preview />
+          </>
+        }
+        console={
+          <>
+            {error}
+            <SandpackConsole
+              showSyntaxError
+              showRestartButton={false}
+              showHeader
+              maxMessageCount={100}
+              className={styles.console}
+            />
+          </>
+        }
+      />
       <p
         role="status"
-        className="border-t px-3 py-2 text-xs text-muted-foreground"
+        className="shrink-0 border-t px-3 py-2 text-xs text-muted-foreground"
       >
         {sandpack.status === "timeout"
           ? "Preview service unavailable. Select Submit to retry."

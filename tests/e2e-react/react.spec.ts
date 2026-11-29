@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { staleClosureCounter as exercise } from "../../apps/web/src/content/react/practice/stale-closure-counter/exercise";
 
 const workspace = "/react/practice/stale-closure-counter";
@@ -88,9 +88,86 @@ test("discovers React and executes only submitted snapshots without account writ
   await expect(preview(page).getByText("DRAFT_DURING_COMPILATION")).toHaveCount(
     0,
   );
-  await page.getByRole("link", { name: "Back to React Practice" }).click();
+  await page.getByRole("link", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL("/react/practice");
   expect(writes).toEqual([]);
+});
+
+test("shares draggable practice splitters and the narrow-screen tutor drawer", async ({
+  page,
+}) => {
+  await page.goto(workspace);
+  await page.getByRole("button", { name: "Show AI tutor" }).click();
+  const question = page.getByRole("textbox", { name: "Your question" });
+  await question.fill("Keep my question while resizing");
+  const draft = sample("RESIZED_DRAFT");
+  await edit(page, draft);
+
+  const description = page.getByRole("separator", {
+    name: "Resize description and code",
+  });
+  const output = page.getByRole("separator", {
+    name: "Resize code and results",
+  });
+  const tools = page.getByRole("separator", {
+    name: "Resize code and workspace tools",
+  });
+  const bounds = async (separator: Locator) => {
+    const box = await separator.boundingBox();
+    if (!box) throw new Error("Expected a visible workspace splitter.");
+    return box;
+  };
+  const dragHorizontally = async (separator: Locator, distance: number) => {
+    const { x, y, width, height } = await bounds(separator);
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + distance, y + height / 2, {
+      steps: 6,
+    });
+    await page.mouse.up();
+  };
+
+  const descriptionLeft = (await bounds(description)).x;
+  await dragHorizontally(description, 60);
+  await expect
+    .poll(async () => (await bounds(description)).x)
+    .toBeGreaterThan(descriptionLeft + 40);
+
+  const outputTop = (await bounds(output)).y;
+  await output.press("ArrowDown");
+  await expect
+    .poll(async () => (await bounds(output)).y)
+    .toBeGreaterThan(outputTop);
+  const toolsLeft = (await bounds(tools)).x;
+  await dragHorizontally(tools, -45);
+  await expect
+    .poll(async () => (await bounds(tools)).x)
+    .toBeLessThan(toolsLeft - 30);
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  const drawer = page.getByRole("dialog", { name: "AI tutor" });
+  await expect(
+    drawer.getByRole("textbox", { name: "Your question" }),
+  ).toHaveValue("Keep my question while resizing");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Show AI tutor" }),
+  ).toBeFocused();
+  await expect(description).toHaveCount(0);
+  await expect(editor(page)).toHaveText(draft);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+
+  await page.setViewportSize({ width: 1440, height: 1050 });
+  await expect
+    .poll(async () => (await bounds(description)).x)
+    .toBeGreaterThan(descriptionLeft + 40);
+  await page.getByRole("button", { name: "Show AI tutor" }).click();
+  await expect(question).toHaveValue("Keep my question while resizing");
 });
 
 test("submits a working counter fix, preserves undo and themes, and resets only the draft", async ({
@@ -139,6 +216,11 @@ test("submits a working counter fix, preserves undo and themes, and resets only 
   ).toBeVisible();
   expect(page.frames()).toContain(frame);
   await page.setViewportSize({ width: 320, height: 900 });
+  await expect(
+    page.getByRole("separator", { name: "Resize code and results" }),
+  ).toHaveCount(0);
+  await expect(preview(page).getByLabel("Counter value")).toBeVisible();
+  expect(page.frames()).toContain(frame);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -233,6 +315,7 @@ test("a blocked bundler times out and Submit retries without losing drafts", asy
     page.getByRole("status").filter({ hasText: "Preparing React preview" }),
   ).toBeVisible();
   await edit(page, sample("RETRY_LATEST_DRAFT"));
+  await page.getByRole("button", { name: "Show AI tutor" }).click();
   const question = page.getByRole("textbox", {
     name: "Your question",
     exact: true,
@@ -271,6 +354,7 @@ test("tutor snapshots use unsent source through stop, retry and follow-up", asyn
   });
   await page.goto(workspace);
   await edit(page, sample("UNSUBMITTED_ONE"));
+  await page.getByRole("button", { name: "Show AI tutor" }).click();
   expect(requests).toHaveLength(0);
   await ask(page, "First question");
   await expect.poll(() => requests.length).toBe(1);

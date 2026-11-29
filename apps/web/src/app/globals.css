@@ -57,6 +57,17 @@
   }
 }
 
+/* Keep mounted editors and previews in the same panes in reading flow. */
+[data-layout="flow"] [data-slot="resizable-panel-group"],
+[data-layout="flow"] [data-slot="resizable-panel"] > div {
+  /* biome-ignore lint/complexity/noImportantStyles: Allow native scrolling past inline resizer touch rules. */
+  touch-action: auto !important;
+}
+[data-layout="flow"] [data-slot="resizable-panel"] {
+  /* biome-ignore lint/complexity/noImportantStyles: Reading flow uses natural height in place of inline flex sizes. */
+  flex: none !important;
+}
+
 /* Viewport workspaces scroll within panes; reading flow keeps document scrolling. */
 html[data-learning-workspace="wide"],
 html[data-learning-workspace="split"] {

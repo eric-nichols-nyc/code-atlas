@@ -22,6 +22,23 @@ Review with `pnpm dev` at **http://localhost:3000/react/practice**, or choose Ex
 
 Routes: `/react/practice`, `/react/practice/stale-closure-counter`, `/api/react/exercises/[exerciseId]/tutor`. Authored content lives under `content/react/practice`, client behavior under `features/react-sandbox`, and privileged prompt preparation under its `server/` folder. Existing JavaScript/Algorithms editor and tutor wrappers retain their defaults.
 
+## Shared practice layout
+
+React uses the JavaScript and Algorithms workspace template for the problem,
+editor, output, and optional tutor. Preview and Console / errors occupy the
+shared results position. Use the same pointer and keyboard dividers, saved
+pane sizes, and narrow-screen tutor drawer.
+
+- [x] Resize the problem, code, output, and tutor in a signed-in browser.
+- [x] Confirm the editor draft, running preview, and tutor draft survive resizing
+  and the switch to a stacked layout.
+- [x] Check 320px layout and representative JavaScript and Algorithms exercises.
+
+Reviewed the desktop panes and 320px drawer in the browser. The authenticated
+suite exercises the dividers, drawer focus, draft retention, live iframe retention,
+and the existing JavaScript and Algorithms editor and tutor flows. Lint, type checks,
+Vitest, and the production build passed.
+
 ## Execution boundary and budgets
 
 The hosted Sandpack runtime receives only scaffold and learner source, in a separate-origin iframe (`https://2-19-8-sandpack.codesandbox.io`). Grant scripts and its own origin only; deny camera, microphone, geolocation and clipboard permissions. Provider credentials, account sessions and private judge data stay in the host/server. Hosted files and guest network access require connectivity.

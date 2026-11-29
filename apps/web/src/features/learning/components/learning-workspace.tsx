@@ -43,7 +43,7 @@ export function LearningWorkspace({
   code: ReactNode;
   output?: ReactNode;
   tutor: ReactNode;
-  notes: ReactNode;
+  notes?: ReactNode;
   backHref?: string;
   subjectTitle?: string;
 }) {
@@ -65,6 +65,7 @@ export function LearningWorkspace({
   const toolContent = showingNotes ? notes : tutor;
   const renderToolButtons = (inDrawer: boolean) =>
     toolOrder.map((name) => {
+      if (name === "notes" && !notes) return null;
       const { title, icon: Icon } = tools[name];
       const expanded = tool.open && tool.name === name;
       const label = `${expanded ? "Hide" : "Show"} ${title}`;
@@ -123,49 +124,42 @@ export function LearningWorkspace({
         }
         data-layout={layout.mode}
       >
-        {layout.mode === "flow" ? (
-          <div className="mx-auto flex max-w-3xl flex-col gap-3">
-            {lesson}
-            {code}
-            {output}
-          </div>
-        ) : (
-          <ResizableWorkspace
-            apiRef={api}
-            lesson={lesson}
-            code={code}
-            output={output}
-            toolsPanel={
-              docked && tool.open ? (
-                <section
-                  id={panelId}
-                  className="learning-panel"
-                  aria-labelledby={`${panelId}-title`}
+        <ResizableWorkspace
+          apiRef={api}
+          lesson={lesson}
+          code={code}
+          output={output}
+          flow={layout.mode === "flow"}
+          toolsPanel={
+            docked && tool.open ? (
+              <section
+                id={panelId}
+                className="learning-panel"
+                aria-labelledby={`${panelId}-title`}
+              >
+                <h2
+                  id={`${panelId}-title`}
+                  className="learning-panel-header font-medium"
                 >
-                  <h2
-                    id={`${panelId}-title`}
-                    className="learning-panel-header font-medium"
-                  >
-                    {toolTitle}
-                  </h2>
-                  <div
-                    className={
-                      showingNotes
-                        ? "min-h-0 flex-1 overflow-y-auto p-3"
-                        : "min-h-0 flex-1 overflow-hidden"
-                    }
-                  >
-                    {toolContent}
-                  </div>
-                </section>
-              ) : undefined
-            }
-            preferences={layout.preferences}
-            width={layout.capacity.width}
-            height={layout.capacity.height}
-            onSave={layout.save}
-          />
-        )}
+                  {toolTitle}
+                </h2>
+                <div
+                  className={
+                    showingNotes
+                      ? "min-h-0 flex-1 overflow-y-auto p-3"
+                      : "min-h-0 flex-1 overflow-hidden"
+                  }
+                >
+                  {toolContent}
+                </div>
+              </section>
+            ) : undefined
+          }
+          preferences={layout.preferences}
+          width={layout.capacity.width}
+          height={layout.capacity.height}
+          onSave={layout.save}
+        />
       </div>
       {!docked && (
         <Sheet
