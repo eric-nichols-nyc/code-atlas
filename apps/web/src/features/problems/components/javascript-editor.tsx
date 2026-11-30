@@ -5,7 +5,12 @@ import {
   closeBracketsKeymap,
   completionKeymap,
 } from "@codemirror/autocomplete";
-import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import {
+  defaultKeymap,
+  history,
+  historyKeymap,
+  indentWithTab,
+} from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import {
   bracketMatching,
@@ -73,10 +78,12 @@ export function CodeEditor({
   session: s,
   typescript = false,
   label = typescript ? "React TypeScript source" : "JavaScript solution",
+  tabIndentationHintId,
 }: {
   session: CodeEditorSession;
   typescript?: boolean;
   label?: string;
+  tabIndentationHintId?: string;
 }) {
   const { resolvedTheme } = useTheme();
   const host = useRef<HTMLDivElement>(null);
@@ -112,6 +119,7 @@ export function CodeEditor({
                 return true;
               },
             },
+            ...(tabIndentationHintId ? [indentWithTab] : []),
             ...closeBracketsKeymap,
             ...defaultKeymap,
             ...historyKeymap,
@@ -122,6 +130,9 @@ export function CodeEditor({
           ),
           EditorView.contentAttributes.of({
             "aria-label": label,
+            ...(tabIndentationHintId
+              ? { "aria-describedby": tabIndentationHintId }
+              : {}),
             spellcheck: "false",
           }),
           EditorView.updateListener.of((update) => {
@@ -141,7 +152,7 @@ export function CodeEditor({
       instance.destroy();
       view.current = null;
     };
-  }, [typescript, label]);
+  }, [typescript, label, tabIndentationHintId]);
   useEffect(() => {
     const instance = view.current;
     const theme = current.current.editorTheme;
@@ -170,6 +181,15 @@ export function CodeEditor({
   );
 }
 
-export default function JavaScriptEditor() {
-  return <CodeEditor session={useProblemEditor()} />;
+export default function JavaScriptEditor({
+  tabIndentationHintId,
+}: {
+  tabIndentationHintId?: string;
+}) {
+  return (
+    <CodeEditor
+      session={useProblemEditor()}
+      tabIndentationHintId={tabIndentationHintId}
+    />
+  );
 }

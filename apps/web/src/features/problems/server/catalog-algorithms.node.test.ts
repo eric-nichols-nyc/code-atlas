@@ -10,8 +10,8 @@ import { inputDraft, parseInputDraft } from "../lib/input-drafts";
 import { catalogAlgorithmJudges } from "./catalog-algorithms";
 import { executeProblem } from "./service";
 
-it("registers all 14 published exercises and editable inputs", () => {
-  expect(catalogAlgorithmProblems).toHaveLength(14);
+it("registers all 15 published exercises and editable inputs", () => {
+  expect(catalogAlgorithmProblems).toHaveLength(15);
   expect(Object.keys(catalogAlgorithmJudges).sort()).toEqual(
     catalogAlgorithmProblems.map((problem) => problem.id).sort(),
   );
@@ -57,6 +57,9 @@ it.each(catalogAlgorithmProblems)(
 it.each([
   ["maximum-sum-subarray-of-size-k", { args: [[1, 2], 3] }],
   ["maximum-sum-subarray-of-size-k", { args: [[1, 2], "2"] }],
+  ["minimum-size-subarray-sum", { args: [0, [1, 2]] }],
+  ["minimum-size-subarray-sum", { args: [5, [0, 5]] }],
+  ["minimum-size-subarray-sum", { args: [5, []] }],
   ["remove-duplicates-from-sorted-array", { args: [[1, 0]] }],
   ["find-difference-two-arrays", { args: [[2], []], expected: [2] }],
   ["valid-palindrome", { args: ["é"] }],

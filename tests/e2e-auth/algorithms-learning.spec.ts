@@ -166,7 +166,9 @@ test("Anagram edited Run, private Submit, saved code, flags and private notes", 
           (await (await page.request.get(progressApi)).json()).record.solvedAt,
       )
       .not.toBeNull();
-    await expect(page.getByText(/^Saved to account ·/)).toBeVisible();
+    await expect(
+      page.getByText("Saved to account", { exact: true }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Show Notes", exact: true }).click();
     const noteEditor = page.getByRole("textbox", {
       name: "Your notes",

@@ -81,14 +81,16 @@ export function useProblemDraft(
     return () => controller.abort();
   }, [learnerId, problemId, restoreAttempt]);
 
+  const focusHint =
+    problem.subjectId === "algorithms" ? "" : " · Tab moves focus out";
   const codeStatus = !learnerId
-    ? "Session draft · Tab moves focus out"
+    ? `Session draft${focusHint}`
     : saveFailed
       ? "Not saved to account · retry Run or Submit"
       : restoreStatus === "unavailable"
         ? "Saved code unavailable · current edits kept"
         : source === savedSource
-          ? "Saved to account · Tab moves focus out"
+          ? `Saved to account${focusHint}`
           : restoreStatus === "loading"
             ? "Loading saved code…"
             : "Unsaved edits · Run or Submit to save";

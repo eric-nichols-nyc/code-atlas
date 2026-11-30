@@ -1,5 +1,6 @@
 "use client";
 import type { ProblemDefinition } from "@workspace/problems";
+import { BookOpenIcon, CodeXmlIcon } from "@workspace/ui/components/icons";
 import {
   Tabs,
   TabsContent,
@@ -81,8 +82,14 @@ function ProblemWorkspace({
               tone="accent"
               aria-label="Problem workspace"
             >
-              <TabsTrigger value="problem">Problem</TabsTrigger>
-              <TabsTrigger value="solution">Solution</TabsTrigger>
+              <TabsTrigger value="problem">
+                <BookOpenIcon aria-hidden="true" />
+                Problem
+              </TabsTrigger>
+              <TabsTrigger value="solution">
+                <CodeXmlIcon aria-hidden="true" />
+                Solution
+              </TabsTrigger>
             </TabsList>
           </div>
           <TabsContent value="problem" className="min-h-0 overflow-y-auto">

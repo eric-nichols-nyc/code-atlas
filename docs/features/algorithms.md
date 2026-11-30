@@ -224,3 +224,25 @@ Algorithms. The signed-in Chromium checks covered discovery of all 14 additions,
 the Arrays filter, custom inputs, invalid input feedback, equivalent anagram
 groupings, required mutation, hidden Submit results, and a 320 px workspace.
 Direct browser review confirmed 19 exercises and the Rotate Image workspace.
+
+### Minimum Size Subarray Sum
+
+Add [Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
+to Algorithms Practice as a Medium Sliding Window problem. Learners implement
+`minSubArrayLen(target, nums)` and return the shortest contiguous length that
+reaches the target, or `0` if the sum falls short for the whole array. The
+workspace uses the existing editable inputs, hints, solution, and private judge.
+
+- [x] Find the problem under Sliding Window and run its examples and a custom input.
+- [x] Submit the authored solution through the standard judge and confirm private cases pass.
+- [x] See icons beside the Problem and Solution labels, and switch between their panels.
+- [x] Indent and outdent with Tab and Shift+Tab in an Algorithms editor. Move focus
+  out with Escape followed by Tab.
+
+**Verification.** Signed-in Chromium passed all eight checks across the three
+Algorithms suites. The new challenge accepted three visible cases and six private
+cases, saved to the dedicated learner account, and fit the 320 px workspace.
+The editor test reproduced Tab leaving the text unchanged before the fix and
+verified indentation, outdent, and focus navigation afterward. Lint, typecheck,
+811 Vitest tests, and the production build passed. The build validated all 34
+Practice problems.

@@ -104,6 +104,7 @@ solved status. You can pick up where you left off on another device.
 | Rotate Image                                           | Medium     | In-place matrix transformation         |
 | Spiral Matrix                                          | Medium     | Matrix traversal and shrinking bounds  |
 | Longest Substring Without Repeating Characters         | Medium     | Sliding window and last-seen indices   |
+| Minimum Size Subarray Sum                              | Medium     | Variable-size window and running sum   |
 | Counter                                                | Easy       | Closures                               |
 | Curry                                                  | Medium     | Closures and partial application       |
 | Function Composition                                   | Easy       | Higher-order functions and closures    |

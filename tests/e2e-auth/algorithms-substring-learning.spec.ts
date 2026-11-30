@@ -29,13 +29,19 @@ test("discovers Sliding Window, edits exact strings, runs and submits the new al
   await input.fill("aAaAb");
   await page.getByRole("button", { name: "Run", exact: true }).click();
   await expect(page.getByTestId("execution-verdict")).toHaveText("Accepted");
-  await expect(page.getByText('s = "aAaAb"', { exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole("tabpanel", { name: "Test Result", exact: true })
+      .getByText('"aAaAb"', { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("tab", { name: "Feedback", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Submit", exact: true }).click();
   await expect(page.getByTestId("execution-verdict")).toHaveText("Accepted");
-  await expect(page.getByText(/^Saved to account ·/)).toBeVisible();
+  await expect(
+    page.getByText("Saved to account", { exact: true }),
+  ).toBeVisible();
   const progress = await page.request.get(
     `/api/practice-progress/${problem.id}`,
   );
