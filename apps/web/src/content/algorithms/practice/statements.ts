@@ -33,4 +33,6 @@ export const problemStatements: Record<
   "spiral-matrix": () => import("./spiral-matrix/problem.mdx"),
   "longest-substring-without-repeating-characters": () =>
     import("./longest-substring-without-repeating-characters/problem.mdx"),
+  "minimum-size-subarray-sum": () =>
+    import("./minimum-size-subarray-sum/problem.mdx"),
 };

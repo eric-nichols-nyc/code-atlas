@@ -7,6 +7,7 @@ import { longestSubstringWithoutRepeatingCharactersProblem } from "./longest-sub
 import { longestUniqueSubstringProblem } from "./longest-unique-substring.js";
 import { maximumSumSubarrayOfSizeKProblem } from "./maximum-sum-subarray-of-size-k.js";
 import { mergeStringsAlternatelyProblem } from "./merge-strings-alternately.js";
+import { minimumSizeSubarraySumProblem } from "./minimum-size-subarray-sum.js";
 import { removeDuplicatesFromSortedArrayProblem } from "./remove-duplicates-from-sorted-array.js";
 import { reverseVowelsOfAStringProblem } from "./reverse-vowels-of-a-string.js";
 import { rotateImageProblem } from "./rotate-image.js";
@@ -29,4 +30,5 @@ export const catalogAlgorithmProblems: CatalogAlgorithmDefinition[] = [
   rotateImageProblem,
   spiralMatrixProblem,
   longestSubstringWithoutRepeatingCharactersProblem,
+  minimumSizeSubarraySumProblem,
 ];

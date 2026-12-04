@@ -10,7 +10,11 @@ import {
 } from "@workspace/ui/components/icons";
 import { ThemeSwitcher } from "@workspace/ui/components/theme-switcher";
 import dynamic from "next/dynamic";
-import { useProblemControls } from "../state/problem-context";
+import { useId } from "react";
+import {
+  useProblemControls,
+  useProblemDefinition,
+} from "../state/problem-context";
 
 const JavaScriptEditor = dynamic(() => import("./javascript-editor"), {
   ssr: false,
@@ -22,6 +26,8 @@ const JavaScriptEditor = dynamic(() => import("./javascript-editor"), {
 });
 export function CodePanel() {
   const s = useProblemControls();
+  const tabIndentationHintId = useId();
+  const indentOnTab = useProblemDefinition().subjectId === "algorithms";
   return (
     <section className="learning-panel" aria-label="Code editor">
       <div className="learning-panel-header justify-between">
@@ -57,13 +63,23 @@ export function CodePanel() {
         </div>
       </div>
       <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
-        <JavaScriptEditor />
+        <JavaScriptEditor
+          tabIndentationHintId={indentOnTab ? tabIndentationHintId : undefined}
+        />
       </div>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-3 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p className="text-xs text-muted-foreground" aria-live="polite">
             {s.codeStatus}
           </p>
+          {indentOnTab && (
+            <p
+              id={tabIndentationHintId}
+              className="text-xs text-muted-foreground"
+            >
+              <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave editor
+            </p>
+          )}
           {s.restoreUnavailable && (
             <Button size="sm" variant="ghost" onClick={s.retryRestore}>
               Retry saved code

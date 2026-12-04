@@ -74,4 +74,39 @@ export const numericCases = {
       return max;
     },
   },
+  "algorithms.minimum-size-subarray-sum": {
+    inputs: [
+      { args: [10, [10]] },
+      { args: [5, [4]] },
+      { args: [12, [1, 2, 3, 6]] },
+      { args: [14, [8, 6, 1, 1, 1]] },
+      { args: [11, [1, 2, 3, 4, 6, 5]] },
+      { args: [1_000_000_000, Array<number>(100_000).fill(10_000)] },
+    ],
+    expected: ([target, input]) => {
+      const values = input as number[];
+      const threshold = target as number;
+      const prefixSums = [0];
+      let total = 0;
+      for (const value of values) {
+        total += value;
+        prefixSums.push(total);
+      }
+      if (total < threshold) return 0;
+
+      // A qualifying window can always be extended to any larger length.
+      let minLength = 1;
+      let maxLength = values.length;
+      while (minLength < maxLength) {
+        const length = Math.floor((minLength + maxLength) / 2);
+        const qualifies = prefixSums.some((before, start) => {
+          const after = prefixSums[start + length];
+          return after !== undefined && after - before >= threshold;
+        });
+        if (qualifies) maxLength = length;
+        else minLength = length + 1;
+      }
+      return minLength;
+    },
+  },
 } satisfies Record<string, CatalogAlgorithmJudge>;
