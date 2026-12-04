@@ -63,15 +63,7 @@ try {
     console.log("Starting the Code Atlas web server on localhost:3000…");
     server = spawn(
       process.platform === "win32" ? "pnpm.cmd" : "pnpm",
-      [
-        "exec",
-        "turbo",
-        "run",
-        "dev",
-        "--filter=@workspace/web",
-        "--",
-        "--webpack",
-      ],
+      ["dev"],
       {
         cwd: repositoryDirectory,
         stdio: "inherit",

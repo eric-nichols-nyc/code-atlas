@@ -91,7 +91,7 @@ Root `package.json` is the source of truth for scripts.
 
 | Command                                       | Purpose                                                                           |
 | --------------------------------------------- | --------------------------------------------------------------------------------- |
-| `pnpm dev`                                    | Build shared dependencies/worker and run Next.js development                      |
+| `pnpm dev`                                    | Build shared dependencies/worker and run Next.js development with Webpack         |
 | `pnpm build` / `pnpm start`                   | Build all workspaces / start production servers after building                    |
 | `pnpm lint` / `pnpm lint:fix`                 | Biome checks / safe fixes                                                         |
 | `pnpm format`                                 | Format supported files                                                            |
@@ -559,11 +559,10 @@ by the app origin. External HTTPS links open in the system browser; native popup
 other-origin navigation cannot replace the app window.
 
 `pnpm desktop:dev` defaults to `http://localhost:3000`. It reuses a healthy Code Atlas
-server or starts `pnpm exec turbo run dev --filter=@workspace/web -- --webpack`. The desktop
-launcher uses Webpack for stable hot reload; this machine's Turbopack session repeatedly
-refreshed the page during native review. On exit it stops only
-the server it started. It refuses an occupied port belonging to an unready or different
-service. Normal `pnpm dev` / `pnpm start` still run only the web app.
+server or runs `pnpm dev`. The shared development command uses Webpack because
+Turbopack repeatedly reloaded the page after an edit. On exit the desktop launcher
+stops only the server it started. It refuses an occupied port belonging to an
+unready or different service. Normal `pnpm dev` / `pnpm start` run the web app.
 Set the public `CODE_ATLAS_DESKTOP_URL` environment variable to use another running server.
 HTTP is accepted only for explicit loopback development/local builds; hosted builds require HTTPS.
 
